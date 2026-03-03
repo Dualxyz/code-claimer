@@ -1,0 +1,40 @@
+games:
+  - name: ExampleGame
+    scrape:
+      url: https://example.com/codes
+      selector: ".promo-code"
+      pattern: "[A-Z0-9]{8,12}"
+    claim:
+      cookieFile: example-cookies.txt
+      steps:
+        - name: redeem
+          method: POST
+          url: https://api.example.com/redeem
+          body:
+            code: "{code}"
+            uid: "12345"
+          headers:
+            X-App: ExampleGame
+
+  - name: MultiStepGame
+    scrape:
+      url: https://other.com/gift-codes
+      selector: "span.code"
+    claim:
+      steps:
+        - name: login
+          method: POST
+          url: https://api.other.com/auth
+          body:
+            username: "myuser"
+            password: "mypass"
+          extract:
+            token: authToken
+        - name: redeem
+          method: POST
+          url: https://api.other.com/redeem
+          body:
+            code: "{code}"
+          headers:
+            Authorization: "Bearer {authToken}"
+          cookieFile: other-cookies.txt

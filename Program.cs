@@ -87,6 +87,18 @@ if (authResult.IsSuccess)
 Console.WriteLine("\nDone.");
 
 // ════════════════════════════════════════════════════════════════════════════
+// Workflow Runner
+// Reads games.yaml and claims any new promo codes found via Selenium + HTTP.
+// ════════════════════════════════════════════════════════════════════════════
+const string configFile = "games.yaml";
+if (File.Exists(configFile))
+{
+    Console.WriteLine("\n=== Workflow Runner ===\n");
+    WorkflowRunner runner = new WorkflowRunner(configFile, "claimed_codes.db");
+    await runner.RunAsync();
+}
+
+// ════════════════════════════════════════════════════════════════════════════
 // Selenium Demo
 // Requires Chrome, Firefox, or Edge to be installed.
 // Set RUN_SELENIUM=true to execute.

@@ -5,4 +5,6 @@ global using System.Text;
 global using System.Text.Json;
 global using HttpClientWrapper;
 global using HttpClientWrapper.Selenium;
+global using HttpClientWrapper.Workflow;
+global using HttpClientWrapper.Workflow.Config;
 global using OpenQA.Selenium;
