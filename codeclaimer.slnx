@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HttpClientWrapper.csproj" />
+  <Project Path="HttpClientWrapper.Tests/HttpClientWrapper.Tests.csproj" />
+</Solution>
