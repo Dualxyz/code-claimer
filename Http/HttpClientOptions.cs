@@ -1,3 +1,5 @@
+using Cookie = System.Net.Cookie;
+
 namespace HttpClientWrapper.Http;
 
 /// <summary>
@@ -16,4 +18,5 @@ public sealed class HttpClientOptions
     public bool ExponentialBackoff { get; set; } = false;
     public JsonSerializerOptions JsonOptions { get; set; } = JsonSerializerOptions.Web;
     public bool FollowRedirects    { get; set; } = true;
+    public List<Cookie> Cookies    { get; }      = [];
 }

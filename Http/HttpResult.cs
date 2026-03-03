@@ -6,10 +6,10 @@ namespace HttpClientWrapper.Http;
 /// </summary>
 public sealed class HttpResult<T>
 {
-    public bool IsSuccess { get; init; }
-    public HttpStatusCode StatusCode { get; init; }
-    public T? Data { get; init; }
-    public string? ErrorMessage { get; init; }
+    public bool IsSuccess { get; private init; }
+    public HttpStatusCode StatusCode { get; private init; }
+    public T? Data { get; private init; }
+    public string? ErrorMessage { get; private init; }
 
     public IReadOnlyDictionary<string, IEnumerable<string>> Headers { get; init; }
         = new Dictionary<string, IEnumerable<string>>();
@@ -40,11 +40,9 @@ public sealed class HttpResult<T>
                 $"HTTP {(int)StatusCode} – {ErrorMessage}");
 
     /// <summary>Returns <see cref="Data"/> or <paramref name="fallback"/> on failure.</summary>
-    public T? GetValueOrDefault(T? fallback = default) =>
-        IsSuccess ? Data : fallback;
+    public T? GetValueOrDefault(T? fallback = default) => IsSuccess ? Data : fallback;
 
-    public override string ToString() =>
-        IsSuccess
-            ? $"[{(int)StatusCode}] OK"
-            : $"[{(int)StatusCode}] Error: {ErrorMessage}";
+    public override string ToString() => IsSuccess
+        ? $"[{(int)StatusCode}] OK"
+        : $"[{(int)StatusCode}] Error: {ErrorMessage}";
 }
