@@ -1,0 +1,12 @@
+global using System.Net;
+global using System.Net.Http.Headers;
+global using System.Net.Http.Json;
+global using System.Text;
+global using System.Text.Json;
+global using HttpClientWrapper.Http;
+global using HttpClientWrapper.Selenium;
+global using HttpClientWrapper.Workflow;
+global using HttpClientWrapper.Workflow.Config;
+global using Moq;
+global using OpenQA.Selenium;
+global using Xunit;
