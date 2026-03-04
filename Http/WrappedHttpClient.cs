@@ -27,8 +27,10 @@ public sealed class WrappedHttpClient(HttpClient client, HttpClientOptions optio
     public Task<HttpResult<T>> GetAsync<T>(string path, CancellationToken ct = default) =>
         SendWithRetryAsync<T>(() => client.GetAsync(Resolve(path), ct), ct);
 
-    public Task<HttpResult<T>> PostAsync<T>(string path, object? body = null, CancellationToken cancellationToken = default) =>
-        SendWithRetryAsync<T>(() => client.PostAsync(Resolve(path), Serialize(body), cancellationToken), cancellationToken);
+    public Task<HttpResult<T>> PostAsync<T>(string path, object? body = null,
+        CancellationToken cancellationToken = default) =>
+        SendWithRetryAsync<T>(() => client.PostAsync(Resolve(path), Serialize(body), cancellationToken),
+            cancellationToken);
 
     public Task<HttpResult<T>> PutAsync<T>(string path, object? body = null, CancellationToken ct = default) =>
         SendWithRetryAsync<T>(() => client.PutAsync(Resolve(path), Serialize(body), ct), ct);
@@ -36,17 +38,18 @@ public sealed class WrappedHttpClient(HttpClient client, HttpClientOptions optio
     public Task<HttpResult<T>> PatchAsync<T>(string path, object? body = null, CancellationToken ct = default) =>
         SendWithRetryAsync<T>(() => client.PatchAsync(Resolve(path), Serialize(body), ct), ct);
 
-    public Task<HttpResult<T>> DeleteAsync<T>( string path, CancellationToken ct = default) =>
+    public Task<HttpResult<T>> DeleteAsync<T>(string path, CancellationToken ct = default) =>
         SendWithRetryAsync<T>(() => client.DeleteAsync(Resolve(path), ct), ct);
 
     /// <summary>Convenience overload that returns the raw response body as a string.</summary>
-    public Task<HttpResult<string>> DeleteAsync( string path, CancellationToken ct = default) => DeleteAsync<string>(path, ct);
+    public Task<HttpResult<string>> DeleteAsync(string path, CancellationToken ct = default) =>
+        DeleteAsync<string>(path, ct);
 
     /// <summary>
     /// Sends a raw <see cref="HttpRequestMessage"/> and deserializes the response.
     /// Use this when you need full control over the request (e.g. multipart, custom headers).
     /// </summary>
-    public async Task<HttpResult<T>> SendAsync<T>( HttpRequestMessage request, CancellationToken ct = default)
+    public async Task<HttpResult<T>> SendAsync<T>(HttpRequestMessage request, CancellationToken ct = default)
     {
         try
         {
@@ -61,7 +64,8 @@ public sealed class WrappedHttpClient(HttpClient client, HttpClientOptions optio
 
     // ── Retry core ────────────────────────────────────────────────────────────
 
-    private async Task<HttpResult<T>> SendWithRetryAsync<T>( Func<Task<HttpResponseMessage>> requestFactory, CancellationToken ct)
+    private async Task<HttpResult<T>> SendWithRetryAsync<T>(Func<Task<HttpResponseMessage>> requestFactory,
+        CancellationToken ct)
     {
         int maxAttempts = options.RetryCount + 1;
         HttpResult<T>? lastResult = null;

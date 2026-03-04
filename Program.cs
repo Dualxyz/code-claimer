@@ -35,7 +35,7 @@ if (listResult.IsSuccess)
 
 // ── POST ──────────────────────────────────────────────────────────────────────
 Console.WriteLine("\n── POST /posts ──");
-NewPost newPost          = new NewPost(UserId: 42, Title: "Hello from builder", Body: "Builder pattern rocks.");
+NewPost newPost = new NewPost(UserId: 42, Title: "Hello from builder", Body: "Builder pattern rocks.");
 HttpResult<Post> postResult = await api.PostAsync<Post>("posts", newPost);
 
 if (postResult.IsSuccess)
@@ -45,7 +45,7 @@ else
 
 // ── PUT ───────────────────────────────────────────────────────────────────────
 Console.WriteLine("\n── PUT /posts/1 ──");
-NewPost updated         = new NewPost(UserId: 1, Title: "Updated title", Body: "Updated body.");
+NewPost updated = new NewPost(UserId: 1, Title: "Updated title", Body: "Updated body.");
 HttpResult<Post> putResult = await api.PutAsync<Post>("posts/1", updated);
 Console.WriteLine($"  Status : {putResult}");
 

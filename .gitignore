@@ -408,6 +408,7 @@ FodyWeavers.xsd
 # JetBrains Rider
 *.sln.iml
 .idea/
+*.DotSettings.user
 
 ##
 ## Visual studio for Mac

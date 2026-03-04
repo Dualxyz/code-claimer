@@ -17,6 +17,6 @@ public sealed class HttpClientOptions
     public TimeSpan RetryDelay { get; set; } = TimeSpan.FromSeconds(1);
     public bool ExponentialBackoff { get; set; } = false;
     public JsonSerializerOptions JsonOptions { get; set; } = JsonSerializerOptions.Web;
-    public bool FollowRedirects    { get; set; } = true;
-    public List<Cookie> Cookies    { get; }      = [];
+    public bool FollowRedirects { get; set; } = true;
+    public List<Cookie> Cookies { get; } = [];
 }
